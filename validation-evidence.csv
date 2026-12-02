@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,525 input rows; remove 25 exact duplicates; quarantine rows with invalid dates or missing unit_price; retain valid rows.,525 input rows; 25 exact duplicates removed; 17 quarantined; 483 accepted clean rows.,PASS,"clean-transactions.csv, quarantined-records.csv, quality-log.csv"
+T02,Missing or empty input,"An empty input produces zero clean rows, zero quarantined rows and zero duplicate removals without an error.",0 clean rows; 0 quarantined rows; 0 duplicates removed.,PASS,Empty-dataframe test executed with clean_transactions(); observed counts recorded.
+T03,Constraint violation,A row with a non-ISO date and missing unit_price is quarantined and not included in the clean output.,0 clean rows; 1 quarantined row(s); reason: invalid_date_and_missing_unit_price.,PASS,Synthetic TEST-INVALID-001 constraint test executed; result retained in validation-evidence.csv.

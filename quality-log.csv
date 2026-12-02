@@ -1,0 +1,13 @@
+metric,observed_value,notes
+Original input rows,525,Count before cleaning.
+Exact duplicate rows removed,25,Exact full-row duplicates only; first copy retained.
+Rows after exact duplicate removal,500,Original rows less exact duplicates.
+Invalid dates after deduplication,10,Strict YYYY-MM-DD parsing; invalid values quarantined.
+Missing unit_price after deduplication,8,Rows with missing unit_price quarantined.
+Rows with both date and price issues,1,Counted once in quarantine total.
+Quarantined rows (unique),17,Union of invalid-date and missing-price rows.
+Accepted clean rows,483,Rows remaining after duplicate removal and quarantine.
+Accepted returned rows,39,Retained; sales_amount left blank for returned rows.
+Accepted non-returned rows,444,sales_amount = quantity × unit_price.
+Duplicate order IDs after exact duplicate removal,0,No repeated order IDs remain after exact duplicate rows are removed.
+Category labels with leading/trailing whitespace before trim,9,Whitespace trimmed in accepted clean records; category casing otherwise preserved.
